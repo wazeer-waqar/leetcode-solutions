@@ -2,15 +2,22 @@ class Solution {
 public:
     vector<int> smallerNumbersThanCurrent(vector<int>& nums) {
         int p=nums.size();
+        int i{};
+        int count{};
         vector<int>ans(p);
-        for(int i{};i<p;i++){
-            int count{};
             for(int j{}; j<p; j++){
-                if(nums[i]>nums[j])
+                if(nums[i]>nums[j] && j!=i)
                 count++;
+                if(j==(p-1)){
+                    j=-1;
+                    ans[i]=count;
+                    count=0;
+                    i+=1;
+                    if(i==p)
+                    j=p;
+                }
         }
-        ans[i]=count;
-        }
+        
         return ans;
     }
 };
